@@ -101,17 +101,17 @@
       <text x="78" y="50" font-size="18" font-weight="500" fill="#94a3b8">Free laptop health for Windows — no paywalls, no accounts, no telemetry</text>
     </g>
 
-    <g transform="translate(64 270)" font-size="15" font-weight="600">
+    <g transform="translate(64 270)" font-size="15" font-weight="600" text-anchor="middle">
       <rect x="0" y="-20" width="150" height="30" rx="15" fill="#0ea5e9" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45"/>
-      <text x="16" y="0" fill="#7dd3fc">100% free &amp; open</text>
+      <text x="75" y="1" fill="#7dd3fc">100% free &amp; open</text>
 
       <rect x="166" y="-20" width="132" height="30" rx="15" fill="#818cf8" fill-opacity="0.14" stroke="#818cf8" stroke-opacity="0.45"/>
-      <text x="182" y="0" fill="#c7d2fe">AI assistant</text>
+      <text x="232" y="1" fill="#c7d2fe">AI assistant</text>
 
       <rect x="314" y="-20" width="158" height="30" rx="15" fill="#f472b6" fill-opacity="0.14" stroke="#f472b6" stroke-opacity="0.45"/>
-      <text x="330" y="0" fill="#f9a8d4">Thermal &amp; fan mode</text>
+      <text x="393" y="1" fill="#f9a8d4">Thermal &amp; fan mode</text>
 
-      <text x="490" y="0" fill="#64748b" font-weight="500">Windows 10 / 11 · x64 &amp; ARM64</text>
+      <text x="490" y="1" fill="#64748b" font-weight="500" text-anchor="start">Windows 10 / 11 · x64 &amp; ARM64</text>
     </g>
   </g>
 </svg>
