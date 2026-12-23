@@ -11,6 +11,7 @@ import type {
   PrivacyReport,
   ScanReport,
   StartupEntry,
+  ThermalStatus,
   UpdateEntry,
   UpdateStatus,
 } from './types';
@@ -65,6 +66,8 @@ export const api = {
   aiChat: (question: string, context: string, history: AiMessage[]) =>
     call<AiChatResponse>('ai_chat', { request: { question, context, history } }),
   aiTestConnection: () => call<string>('ai_test_connection'),
+  getThermalStatus: () => call<ThermalStatus>('get_thermal_status'),
+  setFanMode: (mode: string) => call<ThermalStatus>('set_fan_mode', { mode }),
 };
 
 export interface CleanResult {

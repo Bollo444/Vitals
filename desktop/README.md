@@ -15,7 +15,7 @@ A free, open, **no-paywall** Lenovo Vantage companion for Windows. Built as an i
 | **Battery** | Live charge state, AC status, design vs full-charge capacity, health %, cycle count, remaining time, charging tips |
 | **Storage** | Per-drive capacity, free space, used %, cleanup guide with hand-offs to Windows Storage Sense |
 | **Network** | Active connection, adapters, link speed, MAC address, IPv4, signal ring |
-| **Diagnostics** | Non-destructive hardware scan (battery, memory, storage, CPU, GPU) with pass / review / fail results |
+| **Diagnostics** | Non-destructive hardware scan (battery, memory, storage, CPU, GPU) with pass / review / fail results — plus **Thermal sensors & fan mode**: live ACPI thermal zones (no admin needed) and the Lenovo smart-fan Quiet / Balanced / Performance switch (needs "Run as administrator") |
 | **Windows Update** | Build, version, restart-pending state, recent hotfix inventory, one-click Windows Update |
 | **Privacy** | Reversible switches for Windows telemetry, inking/typing personalization, feedback requests, advertising ID and activity history — plus permission status |
 | **Startup** | Everything Windows launches at sign-in (HKCU/HKLM Run, Run32, RunOnce, Startup folders) with reversible on/off toggles |
@@ -27,7 +27,8 @@ A free, open, **no-paywall** Lenovo Vantage companion for Windows. Built as an i
 - **Tauri v2** shell (Rust backend + React/TypeScript + Vite frontend) — a small native Windows app (~10 MB) using the WebView2 runtime that ships with Windows 11.
 - **Rust backend** commands read Windows directly:
   - Registry: device identity, `StartupApproved`, privacy settings, Windows Update state
-  - WMI: battery design/full-charge capacity, cycle count, Quick Fix Engineering hotfixes
+  - WMI: battery design/full-charge capacity, cycle count, Quick Fix Engineering hotfixes; Lenovo smart fan mode (`LENOVO_GAMEZONE_DATA` — read without admin, write when elevated)
+  - Performance counters (PDH): ACPI thermal zones (`\Thermal Zone Information(*)\Temperature`) — no admin needed
   - Win32 APIs: CPU load (`GetSystemTimes`), memory (`GlobalMemoryStatusEx`), disk space (`GetDiskFreeSpaceExW`), adapters (`GetAdaptersAddresses`), power status (`GetSystemPowerStatus`), display adapters (`EnumDisplayDevicesW`), processes (`Toolhelp32`)
 - **No network calls, no analytics, no accounts.** Settings live in `%APPDATA%\VantageFree\settings.json`.
 - **Nothing is changed silently.** Every toggle is an explicit user action and is reversible; "Open Windows settings" buttons launch the official `ms-settings:` pages.
@@ -76,6 +77,7 @@ desktop/
     src/device.rs      device identity from registry
     src/battery.rs     power status + WMI battery data
     src/hardware.rs    live hardware snapshot + diagnostic scan
+    src/thermal.rs     ACPI thermal zones (PDH) + Lenovo smart fan mode (WMI)
     src/network.rs     adapters via GetAdaptersAddresses
     src/privacy.rs     Windows telemetry/permission switches
     src/settings.rs    app settings + HKCU toggles + startup entry
@@ -90,7 +92,9 @@ desktop/
 
 ## Honest limits
 
-Some Lenovo Vantage features depend on vendor firmware/EC code that Windows does not expose to normal apps: battery charge thresholds (conservation mode), Dolby audio profiles, fan/thermal modes, Fn-key remapping, Lenovo-specific firmware updates and Lenovo ID services. Vantage Free does not fake these — the UI shows what Windows actually reports and links to the official Windows pages for the rest. Everything that can be done with standard Windows APIs is here, free and unlocked.
+Some Lenovo Vantage features depend on vendor firmware/EC code that Windows does not expose to normal apps: battery charge thresholds (conservation mode), Dolby audio profiles, Fn-key remapping, Lenovo-specific firmware updates and Lenovo ID services. Vantage Free does not fake these — the UI shows what Windows actually reports and links to the official Windows pages for the rest.
+
+**Fan / thermal mode** is a partial exception: on Lenovo machines the firmware does expose the smart-fan switch through the `LENOVO_GAMEZONE_DATA` WMI class (ACPI `PNP0C14`), and Vantage Free drives exactly that (Quiet / Balanced / Performance). Windows only allows an elevated app to talk to it, so a normal launch shows the mode read-only with an explanation, and "Run as administrator" unlocks changing it. It does not write to the BIOS, flash firmware, or override the EC's safety limits — those remain in force. Everything that can be done with standard Windows APIs is here, free and unlocked.
 
 ## License
 

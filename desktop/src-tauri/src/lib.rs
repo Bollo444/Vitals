@@ -14,6 +14,7 @@ mod network;
 mod privacy;
 mod settings;
 mod startup;
+pub mod thermal;
 mod updates;
 
 #[derive(Debug, Clone, Serialize)]
@@ -83,6 +84,22 @@ fn run_scan() -> AppResult<hardware::ScanReport> {
 #[tauri::command]
 fn get_battery_info() -> AppResult<battery::BatteryInfo> {
     battery::collect()
+}
+
+// ---------- Thermal sensors / fan mode ----------
+
+#[tauri::command]
+async fn get_thermal_status() -> AppResult<thermal::ThermalStatus> {
+    tauri::async_runtime::spawn_blocking(thermal::collect)
+        .await
+        .map_err(|e| AppError::from(format!("thermal task failed: {e}")))?
+}
+
+#[tauri::command]
+async fn set_fan_mode(mode: String) -> AppResult<thermal::ThermalStatus> {
+    tauri::async_runtime::spawn_blocking(move || thermal::set_fan_mode(&mode))
+        .await
+        .map_err(|e| AppError::from(format!("fan mode task failed: {e}")))?
 }
 
 // ---------- Network ----------
@@ -245,6 +262,8 @@ pub fn run() {
             set_startup_enabled,
             identify_startup,
             clean_memory,
+            get_thermal_status,
+            set_fan_mode,
             ai_chat,
             ai_test_connection,
             get_ai_config,

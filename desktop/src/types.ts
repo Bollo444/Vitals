@@ -194,3 +194,19 @@ export interface StartupEntry {
   source: string;
   enabled: boolean;
 }
+
+export interface ThermalZone {
+  name: string;
+  celsius: number;
+}
+
+export interface ThermalStatus {
+  zones: ThermalZone[];
+  hottestCelsius: number | null;
+  fanMode: string | null;
+  fanModeRaw: number | null;
+  fanControlAvailable: boolean;
+  fanAccessDenied: boolean;
+  elevated: boolean;
+  note: string | null;
+}

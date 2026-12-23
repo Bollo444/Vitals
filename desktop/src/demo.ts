@@ -6,6 +6,7 @@ import type {
   NetworkInfo,
   PrivacyReport,
   ScanReport,
+  ThermalStatus,
   UpdateStatus,
 } from './types';
 
@@ -148,4 +149,23 @@ export const demoSettings: AppSettings = {
   notifications: true,
   startWithWindows: false,
   compactCards: false,
+};
+
+export const demoThermal: ThermalStatus = {
+  zones: [
+    { name: '\\_SB.TZ0', celsius: 57.9 },
+    { name: '\\_SB.TZ1', celsius: 56.9 },
+    { name: '\\_SB.TZ98', celsius: 55.9 },
+    { name: '\\_SB.TZ2', celsius: 52.9 },
+    { name: '\\_SB.TZ3', celsius: 51.9 },
+    { name: '\\_SB.TZ11', celsius: 49.9 },
+    { name: '\\_SB.TZ31', celsius: 47.9 },
+  ],
+  hottestCelsius: 57.9,
+  fanMode: 'balanced',
+  fanModeRaw: 19,
+  fanControlAvailable: true,
+  fanAccessDenied: false,
+  elevated: false,
+  note: 'Changing the fan mode needs administrator rights — run Vantage Free as administrator.',
 };

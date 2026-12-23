@@ -19,6 +19,7 @@ import * as demo from '../demo';
 import { useData } from '../data';
 import type { ScanCheck, ScanReport } from '../types';
 import { Card, KV, Notice, Ring, fmtBytes, fmtClock, fmtUptime, useToast } from '../ui';
+import { Thermal } from './Thermal';
 
 const iconFor = (id: string) => {
   if (id.startsWith('battery')) return <BatteryCharging size={16} />;
@@ -157,10 +158,14 @@ export function Diagnostics() {
         </div>
       </div>
 
+      <div style={{ marginBottom: 16 }}>
+        <Thermal />
+      </div>
+
       <Notice>
-        <Info size={14} /> Full OEM diagnostics (vendor-specific stress tests, fan checks, LED blink codes) live in
-        firmware UEFI diagnostics or Lenovo's own tools. Vantage Free reports everything Windows exposes and points
-        you to the rest honestly.
+        <Info size={14} /> Full OEM diagnostics (vendor-specific stress tests, LED blink codes) live in firmware UEFI
+        diagnostics or Lenovo's own tools. Vantage Free reads every thermal zone Windows exposes and, on Lenovo
+        machines, drives the same firmware smart-fan mode switch Lenovo Vantage uses.
       </Notice>
     </div>
   );

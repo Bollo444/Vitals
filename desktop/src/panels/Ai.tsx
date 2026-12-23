@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import { useData } from '../data';
-import type { AiConfig, AiMessage } from '../types';
+import type { AiConfig, AiMessage, ThermalStatus } from '../types';
 import { Card, Notice, useToast } from '../ui';
 
 const PRESETS: { label: string; baseUrl: string; model: string }[] = [
@@ -40,8 +40,9 @@ function buildContext(d: {
   battery: ReturnType<typeof useData>['battery'];
   network: ReturnType<typeof useData>['network'];
   updates: ReturnType<typeof useData>['updates'];
+  thermal: ThermalStatus | null;
 }): string {
-  const { device, hardware, battery, network, updates } = d;
+  const { device, hardware, battery, network, updates, thermal } = d;
   const lines: string[] = [];
   if (device) {
     lines.push(`Device: ${device.family} (${device.model}), manufacturer ${device.manufacturer}, form factor ${device.enclosureType}`);
@@ -74,6 +75,11 @@ function buildContext(d: {
   if (updates) {
     lines.push(`Windows: ${updates.osName} ${updates.currentVersion} build ${updates.build}; restart pending: ${updates.pendingReboot ? 'yes' : 'no'}`);
   }
+  if (thermal) {
+    const hottest = thermal.hottestCelsius !== null ? `${thermal.hottestCelsius.toFixed(1)} °C` : 'unknown';
+    const mode = thermal.fanMode ?? (thermal.fanAccessDenied ? 'unavailable (needs admin)' : 'unknown');
+    lines.push(`Thermal: hottest sensor ${hottest}; fan mode ${mode}`);
+  }
   return lines.join('\n');
 }
 
@@ -97,7 +103,28 @@ export function Ai() {
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [thermal, setThermal] = useState<ThermalStatus | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Live thermal info for the hardware context (best-effort; never blocks chat).
+  useEffect(() => {
+    if (demo) return;
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const s = await api.getThermalStatus();
+        if (!cancelled) setThermal(s);
+      } catch {
+        /* ignore — context just omits the thermal line */
+      }
+    };
+    void load();
+    const t = window.setInterval(() => void load(), 30000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(t);
+    };
+  }, [demo]);
 
   useEffect(() => {
     let cancelled = false;
@@ -119,8 +146,8 @@ export function Ai() {
   }, []);
 
   const context = useMemo(
-    () => buildContext({ device, hardware, battery, network, updates }),
-    [device, hardware, battery, network, updates],
+    () => buildContext({ device, hardware, battery, network, updates, thermal }),
+    [device, hardware, battery, network, updates, thermal],
   );
 
   const scrollToEnd = useCallback(() => {
