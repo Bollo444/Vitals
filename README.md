@@ -19,6 +19,20 @@ optional AI assistant that runs on *your* endpoint. No Lenovo ID, no subscriptio
 > "IdeaPad", "Legion", "Yoga" and other names are trademarks of their respective owners. Vitals reads only what
 > Windows and the firmware expose to normal apps; it does not use Lenovo assets, logos or code.
 
+## ⬇️ Download & install
+
+**No coding needed** — download the installer for your PC and run it. It installs per-user (no admin needed),
+adds a Start-menu shortcut and installs the WebView2 runtime automatically if it's missing.
+
+| Your PC | Installer |
+| --- | --- |
+| Most Windows laptops — Intel / AMD (x64) | [**Vitals_1.0.0_x64-setup.exe**](https://github.com/Bollo444/Vitals/releases/download/v1.0.0/Vitals_1.0.0_x64-setup.exe) |
+| Snapdragon / ARM64 laptops (Yoga Slim 7x, Surface, …) | [**Vitals_1.0.0_arm64-setup.exe**](https://github.com/Bollo444/Vitals/releases/download/v1.0.0/Vitals_1.0.0_arm64-setup.exe) |
+
+All releases: [github.com/Bollo444/Vitals/releases](https://github.com/Bollo444/Vitals/releases) — Windows 10/11.
+The installer is unsigned, so SmartScreen may say *"Windows protected your PC"*: click **More info → Run anyway**.
+Not sure which one you need? Press **Win + R**, type `msinfo32` → **System type**.
+
 <p align="center">
   <img src="docs/home.png" alt="Vitals home dashboard" width="820">
 </p>
