@@ -9,6 +9,7 @@ A free, open, **no-paywall** Lenovo Vantage companion for Windows. Built as an i
 | Area | What you get |
 | --- | --- |
 | **Home** | Device hero card (serial, product number, BIOS, OS, copy buttons), battery summary, live CPU / memory / storage / network tiles with sparklines, update + security status, quick actions |
+| **AI Assistant** | Optional bring-your-own-key chat about this PC. Works with OpenAI-compatible endpoints and Anthropic-style gateways (e.g. a local `http://127.0.0.1:8787`). The key lives only in `%APPDATA%\VantageFree\ai.json`; only your question + a short hardware summary (no serial, no device ID, no cloud drives) are sent, and only when you press Send. Includes a "Test connection" button |
 | **Performance** | Live CPU and memory graphs, "Check my PC" local health report, running-app catalog with impact hints, boost score — all free, no subscription |
 | **My device** | Full identity and hardware inventory (CPU, memory, storage, GPU, system, Secure Boot), copy any field or the whole summary |
 | **Battery** | Live charge state, AC status, design vs full-charge capacity, health %, cycle count, remaining time, charging tips |
@@ -71,6 +72,7 @@ desktop/
     styles.css         theme tokens (light + dark)
   src-tauri/
     src/lib.rs         Tauri commands registration
+    src/ai.rs          optional AI assistant (OpenAI + Anthropic-style endpoints, key stays local)
     src/device.rs      device identity from registry
     src/battery.rs     power status + WMI battery data
     src/hardware.rs    live hardware snapshot + diagnostic scan

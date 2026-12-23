@@ -112,7 +112,7 @@ export function Battery() {
               <div className="grow">
                 <div className="muted" style={{ fontSize: 13 }}>
                   {health === null
-                    ? 'Windows did not expose the design capacity on this device.'
+                    ? 'Battery capacity details are not available right now — Windows sometimes needs a refresh or the battery report is unavailable.'
                     : health >= 85
                       ? 'Your battery is in good condition.'
                       : health >= 70

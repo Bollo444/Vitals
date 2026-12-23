@@ -1,5 +1,6 @@
 export type PageId =
   | 'home'
+  | 'ai'
   | 'performance'
   | 'device'
   | 'battery'
@@ -12,6 +13,24 @@ export type PageId =
   | 'utilities'
   | 'settings'
   | 'about';
+
+export interface AiConfig {
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+  enabled: boolean;
+}
+
+export interface AiMessage {
+  role: string;
+  content: string;
+}
+
+export interface AiChatResponse {
+  reply: string;
+  model: string;
+  usage: number | null;
+}
 
 export interface WarrantyInfo {
   available: boolean;

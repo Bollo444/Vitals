@@ -5,6 +5,7 @@
 use serde::{Deserialize, Serialize};
 use std::sync::Mutex;
 
+mod ai;
 mod battery;
 mod device;
 mod hardware;
@@ -162,6 +163,38 @@ fn clean_memory() -> AppResult<memory::CleanResult> {
 }
 
 #[tauri::command]
+async fn ai_chat(request: ai::AiChatRequest) -> AppResult<ai::AiChatResponse> {
+    let cfg = ai::load_config()?;
+    if !cfg.enabled {
+        return Err(AppError::from(
+            "AI assistant is turned off. Enable it on the AI Assistant page and add your endpoint and key.",
+        ));
+    }
+    let result = tauri::async_runtime::spawn_blocking(move || ai::chat(&cfg, &request))
+        .await
+        .map_err(|e| AppError::from(format!("AI task failed: {e}")))?;
+    result
+}
+
+#[tauri::command]
+fn get_ai_config() -> AppResult<ai::AiConfig> {
+    ai::ai_get_config()
+}
+
+#[tauri::command]
+async fn ai_test_connection() -> AppResult<String> {
+    let cfg = ai::load_config()?;
+    tauri::async_runtime::spawn_blocking(move || ai::test_connection(&cfg))
+        .await
+        .map_err(|e| AppError::from(format!("AI test failed: {e}")))?
+}
+
+#[tauri::command]
+fn save_ai_config(config: ai::AiConfig) -> AppResult<ai::AiConfig> {
+    ai::ai_save_config(config)
+}
+
+#[tauri::command]
 fn launch_windows_settings(page: String) -> AppResult<()> {
     #[cfg(windows)]
     {
@@ -211,7 +244,11 @@ pub fn run() {
             list_startup,
             set_startup_enabled,
             identify_startup,
-            clean_memory
+            clean_memory,
+            ai_chat,
+            ai_test_connection,
+            get_ai_config,
+            save_ai_config
         ])
         .run(tauri::generate_context!())
         .expect("error while running Vantage Free");

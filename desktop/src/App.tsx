@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   Activity,
   BatteryCharging,
+  Bot,
   Cpu,
   Gauge,
   HardDrive,
@@ -22,6 +23,7 @@ import {
 } from 'lucide-react';
 import { DataProvider, useData } from './data';
 import { Home } from './panels/Home';
+import { Ai } from './panels/Ai';
 import { Performance } from './panels/Performance';
 import { Device } from './panels/Device';
 import { Battery } from './panels/Battery';
@@ -45,6 +47,7 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { id: 'home', label: 'Home', icon: <Gauge size={20} /> },
+  { id: 'ai', label: 'AI', icon: <Bot size={20} /> },
   { id: 'performance', label: 'Performance', icon: <Activity size={20} /> },
   { id: 'device', label: 'My device', icon: <Laptop size={20} /> },
   { id: 'battery', label: 'Battery', icon: <BatteryCharging size={20} /> },
@@ -151,6 +154,7 @@ function Shell() {
         ) : (
           <>
             {page === 'home' && <Home go={go} />}
+            {page === 'ai' && <Ai />}
             {page === 'performance' && <Performance />}
             {page === 'device' && <Device />}
             {page === 'battery' && <Battery />}

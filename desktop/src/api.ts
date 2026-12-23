@@ -1,5 +1,8 @@
 import { invoke } from '@tauri-apps/api/core';
 import type {
+  AiChatResponse,
+  AiConfig,
+  AiMessage,
   AppSettings,
   BatteryInfo,
   DeviceInfo,
@@ -57,6 +60,11 @@ export const api = {
     call<void>('set_startup_enabled', { toggle: { name, enabled } }),
   cleanMemory: () => call<CleanResult>('clean_memory'),
   identifyStartup: (name: string) => call<string | null>('identify_startup', { name }),
+  getAiConfig: () => call<AiConfig>('get_ai_config'),
+  saveAiConfig: (config: AiConfig) => call<AiConfig>('save_ai_config', { config }),
+  aiChat: (question: string, context: string, history: AiMessage[]) =>
+    call<AiChatResponse>('ai_chat', { request: { question, context, history } }),
+  aiTestConnection: () => call<string>('ai_test_connection'),
 };
 
 export interface CleanResult {

@@ -86,6 +86,19 @@ fn read_status() -> BatteryInfo {
 
 #[cfg(windows)]
 fn read_wmi_battery() -> (Option<u64>, Option<u64>, Option<u32>) {
+    // Run on a dedicated thread: the UI thread's COM apartment is held by the
+    // webview runtime, which makes CoInitializeEx(MULTITHREADED) fail there and
+    // silently blanks the battery health/capacity fields.
+    std::thread::Builder::new()
+        .name("vf-battery".into())
+        .spawn(|| read_wmi_battery_inner())
+        .ok()
+        .and_then(|h| h.join().ok())
+        .unwrap_or((None, None, None))
+}
+
+#[cfg(windows)]
+fn read_wmi_battery_inner() -> (Option<u64>, Option<u64>, Option<u32>) {
     use wmi::{COMLibrary, WMIConnection};
     #[derive(serde::Deserialize)]
     #[serde(rename_all = "PascalCase")]

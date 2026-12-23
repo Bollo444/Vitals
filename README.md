@@ -11,7 +11,8 @@ Created in DeepAI Code.
 ## What's inside
 
 - **Desktop app** — Tauri v2 (Rust backend + React/TypeScript frontend) in [`desktop/`](desktop/). Native Windows binary ~10 MB, uses the WebView2 runtime already on Windows 11, works on x64 and ARM64.
-- **Pages** — Home dashboard, Smart Performance, My device, Battery, Storage, Network, Hardware diagnostics (scan), Windows Update, Privacy, Startup apps, Utilities (memory cleaner, cleanup guides, quick settings), Settings, About.
+- **Pages** — Home dashboard, **AI Assistant** (bring-your-own-key chat about your PC), Smart Performance, My device, Battery, Storage, Network, Hardware diagnostics (scan), Windows Update, Privacy, Startup apps, Utilities (memory cleaner, cleanup guides, quick settings), Settings, About.
+- **AI (optional, free)** — point it at any OpenAI-compatible endpoint or Anthropic-style gateway (including a local one like `http://127.0.0.1:8787`). The URL, model and key are stored only in `%APPDATA%\VantageFree\ai.json`; the assistant sees a short hardware summary (no serial, no device ID, no cloud drives) and talks to your endpoint only when you press Send.
 - **Backend commands** — device identity (registry), live CPU/memory/disk/GPU snapshot (Win32), battery health & cycle count (power API + WMI), network adapters (`GetAdaptersAddresses`), startup entries (`StartupApproved` + Startup folders, reversible), privacy switches (HKCU, reversible), Windows Update state + hotfix list, safe memory cleaner (`EmptyWorkingSet`).
 - **No network calls, no accounts, no paywalls.** Settings are plain JSON in `%APPDATA%\VantageFree\settings.json`.
 

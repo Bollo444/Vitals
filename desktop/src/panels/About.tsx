@@ -22,6 +22,7 @@ export function About({ go }: { go: (p: PageId) => void }) {
   const { device, hardware } = useData();
 
   const features: { icon: React.ReactNode; title: string; desc: string; page: PageId }[] = [
+    { icon: <Sparkles size={16} />, title: 'AI Assistant', desc: 'Ask about this PC — bring your own endpoint and key', page: 'ai' },
     { icon: <Laptop size={16} />, title: 'Device details', desc: 'Model, serial, BIOS, OS, copy-all summary', page: 'device' },
     { icon: <BatteryCharging size={16} />, title: 'Battery', desc: 'Live charge, health, cycles, capacity, tips', page: 'battery' },
     { icon: <Cpu size={16} />, title: 'Performance', desc: 'CPU/memory graphs, running apps, boost score', page: 'performance' },

@@ -368,13 +368,19 @@ export function Home({ go }: { go: (p: PageId) => void }) {
       {/* Quick actions */}
       <div className="grid g4">
         <QuickAction
+          icon={<Sparkles size={18} />}
+          title="AI Assistant"
+          desc="Ask about this PC (bring your own key)"
+          onClick={() => go('ai')}
+        />
+        <QuickAction
           icon={<Thermometer size={18} />}
           title="Hardware diagnostics"
           desc="Run a local health scan"
           onClick={() => go('diagnostics')}
         />
         <QuickAction
-          icon={<Sparkles size={18} />}
+          icon={<Gauge size={18} />}
           title="Smart performance"
           desc="See what's using resources"
           onClick={() => go('performance')}
