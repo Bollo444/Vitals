@@ -137,7 +137,7 @@ fn read_registry() -> DeviceInfo {
         secure_boot,
         warranty: WarrantyInfo {
             available: false,
-            note: "Warranty lookup is an online Lenovo service. Vantage Free works fully offline; check the Lenovo support site with your serial number.".to_string(),
+            note: "Warranty lookup is an online Lenovo service. Vitals works fully offline; check the Lenovo support site with your serial number.".to_string(),
         },
     }
 }

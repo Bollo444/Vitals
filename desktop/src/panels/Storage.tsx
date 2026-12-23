@@ -69,7 +69,7 @@ export function Storage() {
             <CleanupRow title="Recycle Bin" desc="Empty it after confirming nothing you need is inside." action="Tip" onClick={() => toast('Right-click Recycle Bin → Empty Recycle Bin', '')} />
           </div>
           <Notice>
-            <ShieldCheck size={14} /> Vantage Free will never delete files or run cleanup commands for you. These are
+            <ShieldCheck size={14} /> Vitals will never delete files or run cleanup commands for you. These are
             hand-offs to the official Windows tools.
           </Notice>
         </Card>

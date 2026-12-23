@@ -301,7 +301,7 @@ export function Ai() {
                 </button>
               </div>
               <div className="faint" style={{ fontSize: 12 }}>
-                Stored only in %APPDATA%\VantageFree\ai.json on this PC and sent only to the endpoint above.
+                Stored only in %APPDATA%\Vitals\ai.json on this PC and sent only to the endpoint above.
               </div>
             </div>
           </div>
@@ -441,9 +441,9 @@ export function Ai() {
           </Card>
           <Card title="Privacy" icon={<KeyRound size={15} />}>
             <div className="muted" style={{ fontSize: 12.5 }}>
-              Vantage Free has no analytics and makes no background calls. The only network request is the one you
+              Vitals has no analytics and makes no background calls. The only network request is the one you
               trigger with Send, and it goes straight to your configured endpoint. Your API key stays in
-              <code className="code" style={{ marginLeft: 4 }}>%APPDATA%\VantageFree\ai.json</code> and is only attached
+              <code className="code" style={{ marginLeft: 4 }}>%APPDATA%\Vitals\ai.json</code> and is only attached
               to that request.
             </div>
             {demo && (

@@ -86,7 +86,7 @@ export function Settings() {
         <Card title="Live refresh" icon={<RefreshCw size={15} />}>
           <Toggle
             title="Auto-refresh hardware stats"
-            desc="Poll CPU, memory and battery while Vantage Free is open."
+            desc="Poll CPU, memory and battery while Vitals is open."
             checked={settings.autoRefresh}
             onChange={(v) => set('autoRefresh', v)}
           />
@@ -127,14 +127,14 @@ export function Settings() {
           <div className="set-row">
             <div className="grow">
               <div className="t">Where settings live</div>
-              <div className="d">%APPDATA%\VantageFree\settings.json — plain JSON, yours to back up or delete.</div>
+              <div className="d">%APPDATA%\Vitals\settings.json — plain JSON, yours to back up or delete.</div>
             </div>
           </div>
         </Card>
 
         <Card title="Startup" icon={<Rocket size={15} />}>
           <Toggle
-            title="Start Vantage Free with Windows"
+            title="Start Vitals with Windows"
             desc="Adds a single HKCU Run entry for this app. Turn off to remove it."
             checked={settings.startWithWindows}
             onChange={(v) => set('startWithWindows', v)}
@@ -156,7 +156,7 @@ export function Settings() {
         </Card>
       </div>
 
-      <Card title="About Vantage Free" icon={<Info size={15} />}>
+      <Card title="About Vitals" icon={<Info size={15} />}>
         <div className="grid g3">
           <div>
             <div className="faint" style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase' }}>Version</div>
@@ -173,7 +173,7 @@ export function Settings() {
         </div>
         <div style={{ marginTop: 12 }}>
           <Notice>
-            <Info size={14} /> Vantage Free is an independent, clean-room companion to Lenovo Vantage. It does not use Lenovo trademarks or logos, does not require a Lenovo ID, and never asks you to pay for a feature. Some controls (OEM charge limits, Dolby profiles, fan modes, firmware updates) live in vendor firmware/EC code that Windows does not expose; this app links you to the official Windows pages for those instead of faking them.
+            <Info size={14} /> Vitals is an independent, clean-room companion to Lenovo Vantage. It does not use Lenovo trademarks or logos, does not require a Lenovo ID, and never asks you to pay for a feature. Some controls (OEM charge limits, Dolby profiles, fan modes, firmware updates) live in vendor firmware/EC code that Windows does not expose; this app links you to the official Windows pages for those instead of faking them.
           </Notice>
         </div>
         <div className="btn-row" style={{ marginTop: 12 }}>

@@ -112,7 +112,7 @@ function Shell() {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 21s-7.5-4.4-9.6-9.1C.9 8.3 2.6 4.5 6.2 4.5c2.2 0 3.9 1.2 5.8 3.3 1.9-2.1 3.6-3.3 5.8-3.3 3.6 0 5.3 3.8 3.8 7.4C19.5 16.6 12 21 12 21Z" fill="currentColor" />
           </svg>
-          <span>Vantage Free</span>
+          <span>Vitals</span>
         </div>
         <span className="tb-title" data-tauri-drag-region>
           {demo ? 'Preview mode — free forever' : 'All features unlocked · free forever'}
@@ -150,7 +150,7 @@ function Shell() {
 
       <main className="main">
         {!loaded ? (
-          <div className="empty"><span className="spin" /> Starting Vantage Free…</div>
+          <div className="empty"><span className="spin" /> Starting Vitals…</div>
         ) : (
           <>
             {page === 'home' && <Home go={go} />}

@@ -36,7 +36,7 @@ export const demoDevice: DeviceInfo = {
   secureBoot: true,
   warranty: {
     available: false,
-    note: 'Warranty lookup is an online Lenovo service. Vantage Free works fully offline.',
+    note: 'Warranty lookup is an online Lenovo service. Vitals works fully offline.',
   },
 };
 
@@ -119,7 +119,7 @@ export const demoPrivacy: PrivacyReport = {
     { id: 'microphone', name: 'Microphone access', detail: 'Microphone consent: Allow.', protected: false, actionable: false, kind: 'info', settingsPage: 'privacy', status: 'Allow' },
     { id: 'camera', name: 'Camera access', detail: 'Camera consent: Allow.', protected: false, actionable: false, kind: 'info', settingsPage: 'privacy', status: 'Allow' },
   ],
-  note: 'Vantage Free sends nothing anywhere. These switches edit your own Windows user settings (HKCU) and are fully reversible.',
+  note: 'Vitals sends nothing anywhere. These switches edit your own Windows user settings (HKCU) and are fully reversible.',
 };
 
 export const demoUpdate: UpdateStatus = {
@@ -167,5 +167,5 @@ export const demoThermal: ThermalStatus = {
   fanControlAvailable: true,
   fanAccessDenied: false,
   elevated: false,
-  note: 'Changing the fan mode needs administrator rights — run Vantage Free as administrator.',
+  note: 'Changing the fan mode needs administrator rights — run Vitals as administrator.',
 };

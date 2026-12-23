@@ -34,7 +34,7 @@ export function Updates() {
           <div className="crumb">System</div>
           <h1>Windows Update</h1>
           <p>
-            Your Windows version, build, recent hotfixes and whether a restart is pending. Read-only: Vantage Free never
+            Your Windows version, build, recent hotfixes and whether a restart is pending. Read-only: Vitals never
             installs or removes updates on its own.
           </p>
         </div>
@@ -119,7 +119,7 @@ export function Updates() {
       <div style={{ marginTop: 16 }}>
         <Notice>
           <Info size={14} /> Driver updates are delivered by Windows Update and your OEM's official support site.
-          Vantage Free lists what is installed but does not push firmware or driver installs.
+          Vitals lists what is installed but does not push firmware or driver installs.
         </Notice>
       </div>
     </div>

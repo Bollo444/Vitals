@@ -104,7 +104,7 @@ export function Network() {
             </div>
           </div>
           <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>
-            Vantage Free does not scan Wi-Fi networks or reset adapters automatically — that is a job for Windows
+            Vitals does not scan Wi-Fi networks or reset adapters automatically — that is a job for Windows
             Settings, which you can open any time.
           </div>
         </Card>

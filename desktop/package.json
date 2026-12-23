@@ -1,9 +1,9 @@
 {
-  "name": "vantage-free-desktop",
+  "name": "vitals-desktop",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Vantage Free - a free, no-paywall Lenovo Vantage companion for Windows",
+  "description": "Vitals - a free, no-paywall Lenovo Vantage companion for Windows",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

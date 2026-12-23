@@ -1,4 +1,4 @@
-//! Vantage Free - free, no-paywall Lenovo Vantage companion.
+//! Vitals - free, no-paywall Lenovo Vantage companion.
 //! Backend exposes read-only hardware inventory and safe,
 //! user-initiated system actions through Tauri commands.
 
@@ -270,5 +270,5 @@ pub fn run() {
             save_ai_config
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Vantage Free");
+        .expect("error while running Vitals");
 }

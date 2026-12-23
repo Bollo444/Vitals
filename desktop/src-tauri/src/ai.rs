@@ -60,10 +60,10 @@ fn config_path() -> PathBuf {
     #[cfg(windows)]
     {
         if let Ok(appdata) = std::env::var("APPDATA") {
-            return PathBuf::from(appdata).join("VantageFree").join("ai.json");
+            return PathBuf::from(appdata).join("Vitals").join("ai.json");
         }
     }
-    std::env::temp_dir().join("VantageFree").join("ai.json")
+    std::env::temp_dir().join("Vitals").join("ai.json")
 }
 
 pub fn load_config() -> AppResult<AiConfig> {
@@ -159,7 +159,7 @@ pub fn chat(cfg: &AiConfig, req: &AiChatRequest) -> AppResult<AiChatResponse> {
     }
 
     let system = format!(
-        "You are the AI assistant inside Vantage Free, a free Lenovo Vantage alternative for Windows. \
+        "You are the AI assistant inside Vitals, a free Lenovo Vantage alternative for Windows. \
 Answer the user's question about their PC using the hardware context below when relevant. \
 Be concise, factual and practical. Never invent values that are not in the context; say what is unknown. \
 Never ask for passwords, serial numbers or personal data. Do not mention or recommend paid subscriptions.\n\n\
@@ -373,7 +373,7 @@ fn truncate(s: &str, n: usize) -> String {
 pub fn test_connection(cfg: &AiConfig) -> AppResult<String> {
     let req = AiChatRequest {
         question: "Reply with the single word: OK".into(),
-        context: "This is a connection test from Vantage Free.".into(),
+        context: "This is a connection test from Vitals.".into(),
         history: Vec::new(),
     };
     let res = chat(cfg, &req)?;

@@ -131,7 +131,7 @@ export function Startup() {
 
       <div style={{ marginTop: 16 }}>
         <Notice>
-          <Info size={14} /> Disabling an entry moves it to Windows' own StartupApproved state — fully reversible here or in Windows Settings → Apps → Startup. Vantage Free never deletes the app.
+          <Info size={14} /> Disabling an entry moves it to Windows' own StartupApproved state — fully reversible here or in Windows Settings → Apps → Startup. Vitals never deletes the app.
         </Notice>
       </div>
     </div>

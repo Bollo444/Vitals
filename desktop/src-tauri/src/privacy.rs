@@ -1,6 +1,6 @@
 //! Privacy inventory: reports which Windows telemetry and app permissions
 //! are currently enabled, and offers reversible user-consented toggles.
-//! Vantage Free never sends any data anywhere.
+//! Vitals never sends any data anywhere.
 
 use crate::{AppError, AppResult};
 use serde::{Deserialize, Serialize};
@@ -198,7 +198,7 @@ pub fn collect() -> AppResult<PrivacyReport> {
 
     Ok(PrivacyReport {
         items,
-        note: "Vantage Free sends nothing anywhere. These switches edit your own Windows user settings (HKCU) and are fully reversible. Use the Windows Settings link for anything not covered here.".into(),
+        note: "Vitals sends nothing anywhere. These switches edit your own Windows user settings (HKCU) and are fully reversible. Use the Windows Settings link for anything not covered here.".into(),
     })
 }
 

@@ -95,14 +95,14 @@ pub fn collect() -> AppResult<ThermalStatus> {
                 .to_string(),
         ),
         (true, true, _, _) => Some(
-            "Lenovo fan control is present but Windows only allows it for an elevated app — run Vantage Free as administrator to see and change the fan mode."
+            "Lenovo fan control is present but Windows only allows it for an elevated app — run Vitals as administrator to see and change the fan mode."
                 .to_string(),
         ),
         (true, false, None, _) => Some(
             "Lenovo thermal-mode class found but the current mode could not be read.".to_string(),
         ),
         (true, false, Some(_), false) => Some(
-            "Changing the fan mode needs administrator rights — run Vantage Free as administrator.".to_string(),
+            "Changing the fan mode needs administrator rights — run Vitals as administrator.".to_string(),
         ),
         _ => None,
     };
@@ -126,7 +126,7 @@ pub fn set_fan_mode(mode: &str) -> AppResult<ThermalStatus> {
         .ok_or_else(|| crate::AppError::from(format!("Unknown fan mode: {mode}")))?;
     if !is_elevated() {
         return Err(crate::AppError::from(
-            "Fan mode needs administrator rights. Right-click Vantage Free and choose 'Run as administrator', then try again.",
+            "Fan mode needs administrator rights. Right-click Vitals and choose 'Run as administrator', then try again.",
         ));
     }
     write_fan_mode(target)?;

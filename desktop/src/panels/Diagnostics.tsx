@@ -164,7 +164,7 @@ export function Diagnostics() {
 
       <Notice>
         <Info size={14} /> Full OEM diagnostics (vendor-specific stress tests, LED blink codes) live in firmware UEFI
-        diagnostics or Lenovo's own tools. Vantage Free reads every thermal zone Windows exposes and, on Lenovo
+        diagnostics or Lenovo's own tools. Vitals reads every thermal zone Windows exposes and, on Lenovo
         machines, drives the same firmware smart-fan mode switch Lenovo Vantage uses.
       </Notice>
     </div>

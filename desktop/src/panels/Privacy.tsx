@@ -39,7 +39,7 @@ export function Privacy() {
           <h1>Privacy</h1>
           <p>
             See and control what Windows shares about you. Every switch here edits your own user settings and is fully
-            reversible. Vantage Free itself sends nothing anywhere.
+            reversible. Vitals itself sends nothing anywhere.
           </p>
         </div>
         <div className="btn-row">
@@ -67,7 +67,7 @@ export function Privacy() {
               <Lock size={18} />
             </span>
             <div>
-              <div className="faint" style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase' }}>Data sent by Vantage Free</div>
+              <div className="faint" style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase' }}>Data sent by Vitals</div>
               <div style={{ fontSize: 19, fontWeight: 700 }}>None</div>
             </div>
           </div>

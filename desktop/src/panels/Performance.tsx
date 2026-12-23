@@ -291,7 +291,7 @@ export function Performance() {
 
           <Card title="Power & thermal note" icon={<Thermometer size={15} />}>
             <div className="muted" style={{ fontSize: 13 }}>
-              Windows and your OEM firmware control fan curves and thermal limits. Vantage Free reads the resulting
+              Windows and your OEM firmware control fan curves and thermal limits. Vitals reads the resulting
               load; it does not override firmware protections.
             </div>
             <div className="btn-row" style={{ marginTop: 12 }}>

@@ -35,10 +35,29 @@ fn data_dir() -> PathBuf {
     #[cfg(windows)]
     {
         if let Ok(appdata) = std::env::var("APPDATA") {
-            return PathBuf::from(appdata).join("VantageFree");
+            let base = PathBuf::from(appdata);
+            let new_dir = base.join("Vitals");
+            let old_dir = base.join("VantageFree");
+            // One-time migration from the earlier working name ("Vantage Free"):
+            // keep the user's settings and AI config when they upgrade.
+            if !new_dir.exists() && old_dir.exists() {
+                if std::fs::create_dir_all(&new_dir).is_ok() {
+                    if let Ok(entries) = std::fs::read_dir(&old_dir) {
+                        for entry in entries.flatten() {
+                            let from = entry.path();
+                            if from.is_file() {
+                                if let Some(name) = from.file_name() {
+                                    let _ = std::fs::copy(&from, new_dir.join(name));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return new_dir;
         }
     }
-    std::env::temp_dir().join("VantageFree")
+    std::env::temp_dir().join("Vitals")
 }
 
 fn settings_path() -> PathBuf {
@@ -139,10 +158,12 @@ fn set_startup(enabled: bool) -> AppResult<()> {
     if enabled {
         let exe = std::env::current_exe()
             .map(|p| p.to_string_lossy().to_string())
-            .unwrap_or_else(|_| "vantage-free.exe".into());
-        run.set_value("VantageFree", &format!("\"{exe}\""))
+            .unwrap_or_else(|_| "vitals.exe".into());
+        run.set_value("Vitals", &format!("\"{exe}\""))
             .map_err(|e| AppError::from(format!("Could not register startup entry: {e}")))?;
     } else {
+        let _ = run.delete_value("Vitals");
+        // clean up the entry written by the earlier working name
         let _ = run.delete_value("VantageFree");
     }
     Ok(())

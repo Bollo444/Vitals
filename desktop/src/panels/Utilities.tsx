@@ -110,7 +110,7 @@ export function Utilities() {
             </div>
           )}
           <Notice>
-            <Info size={14} /> Windows pauses apps that use the most memory and reloads them on demand. Vantage Free trims working sets with the documented Windows API — no process is killed and nothing is lost.
+            <Info size={14} /> Windows pauses apps that use the most memory and reloads them on demand. Vitals trims working sets with the documented Windows API — no process is killed and nothing is lost.
           </Notice>
         </Card>
 

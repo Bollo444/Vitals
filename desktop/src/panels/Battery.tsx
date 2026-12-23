@@ -15,7 +15,7 @@ import { Bar, BatteryGlyph, Card, KV, Notice, Ring, fmtBytes, fmtMins, useToast 
 // A practical, free take on charge thresholds: guidance + one-click link
 // to the Windows battery settings (no Lenovo add-in required).
 const CONSERVATION_TIP =
-  'Charging to 80% and avoiding long stretches at 100% slows lithium-ion wear. Vantage Free reminds you instead of locking the charge level.';
+  'Charging to 80% and avoiding long stretches at 100% slows lithium-ion wear. Vitals reminds you instead of locking the charge level.';
 
 export function Battery() {
   const { battery, device } = useData();
@@ -162,7 +162,7 @@ export function Battery() {
         <Card title="Why no charge limit switch?" icon={<Shield size={15} />}>
           <Notice>
             Charge thresholds are controlled by OEM firmware/EC code, which is not exposed through a standard Windows
-            API. Vantage Free does not fake it — it shows what Windows actually reports and links you to the official
+            API. Vitals does not fake it — it shows what Windows actually reports and links you to the official
             Windows power settings instead.
           </Notice>
         </Card>

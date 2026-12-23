@@ -1,12 +1,12 @@
 [package]
-name = "vantage-free"
+name = "vitals"
 version = "1.0.0"
-description = "Vantage Free - a free, no-paywall Lenovo Vantage alternative"
-authors = ["Vantage Free"]
+description = "Vitals - free, open laptop health for Windows (no paywalls)"
+authors = ["Vitals contributors"]
 edition = "2021"
 
 [lib]
-name = "vantage_free_lib"
+name = "vitals_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
