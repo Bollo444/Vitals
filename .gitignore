@@ -1,0 +1,10 @@
+node_modules/
+dist/
+vite.log
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+analysis/vantage-web/
+analysis/reconstructed/
+analysis/vantage-udf-copy/
+*.local
+.DS_Store

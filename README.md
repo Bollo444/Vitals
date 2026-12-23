@@ -1,5 +1,37 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Lenovo Vantage [CLONE]
+# Lenovo Vantage [CLONE] — **Vantage Free**
+
+A free, open, **no-paywall** alternative to Lenovo Vantage for Windows. Clean-room rebuild: every feature unlocked, no Lenovo ID, no subscriptions, no hardware-store upsells, no telemetry. Everything runs locally on your PC.
 
 Created in DeepAI Code.
+
+![Vantage Free home dashboard](analysis/qa/light-home.png)
+
+## What's inside
+
+- **Desktop app** — Tauri v2 (Rust backend + React/TypeScript frontend) in [`desktop/`](desktop/). Native Windows binary ~10 MB, uses the WebView2 runtime already on Windows 11, works on x64 and ARM64.
+- **Pages** — Home dashboard, Smart Performance, My device, Battery, Storage, Network, Hardware diagnostics (scan), Windows Update, Privacy, Startup apps, Utilities (memory cleaner, cleanup guides, quick settings), Settings, About.
+- **Backend commands** — device identity (registry), live CPU/memory/disk/GPU snapshot (Win32), battery health & cycle count (power API + WMI), network adapters (`GetAdaptersAddresses`), startup entries (`StartupApproved` + Startup folders, reversible), privacy switches (HKCU, reversible), Windows Update state + hotfix list, safe memory cleaner (`EmptyWorkingSet`).
+- **No network calls, no accounts, no paywalls.** Settings are plain JSON in `%APPDATA%\VantageFree\settings.json`.
+
+## Quick start
+
+```powershell
+cd desktop
+npm install
+npm run tauri dev      # run the desktop app
+npm run tauri build    # build installer (NSIS + MSI)
+```
+
+Browser preview with demo data: `npm run dev` → http://127.0.0.1:5173 (the UI detects there is no Tauri bridge and switches to sample data automatically).
+
+See [`desktop/README.md`](desktop/README.md) for the full feature table, architecture and honest limits.
+
+## Reverse-engineering notes
+
+The original Vantage UI is a web-based React app (micro-frontends served in WebView2 from `C:\ProgramData\Lenovo\Vantage\WebApps\consumer\Packages`). Extracted sources live in `analysis/reconstructed/` for feature reference and were used to shape the page list; no Lenovo assets, logos or code are reused.
+
+## License
+
+MIT — free forever, no paywalls.
