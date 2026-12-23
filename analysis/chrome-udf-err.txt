@@ -1,5 +1,0 @@
-[1223/045937.037:ERROR:third_party\crashpad\crashpad\client\settings.cc:231] Settings version is not 1
-[34152:21656:1223/045937.205:INFO:components\enterprise\browser\controller\chrome_browser_cloud_management_controller.cc:247] No machine level policy manager exists.
-[34152:40916:1223/045937.244:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\dngcpimnedloihjnnfngkgjoidhnaolf.
-[34152:40916:1223/045937.245:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn.
-[34152:21656:1223/045937.456:ERROR:components\headless\command_handler\headless_command_handler.cc:403] Page load failed: net::ERR_UNSAFE_PORT

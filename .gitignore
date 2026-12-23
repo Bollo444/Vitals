@@ -1,10 +1,17 @@
+# Dependencies and build output
 node_modules/
 dist/
-vite.log
+*.log
 desktop/src-tauri/target/
 desktop/src-tauri/gen/
-analysis/vantage-web/
-analysis/reconstructed/
-analysis/vantage-udf-copy/
+
+# Local scratch / reverse-engineering material — never published.
+# (Everything under analysis/ is local research: extracts of the original app,
+#  screenshots of it, and temp probes.)
+analysis/
+
+# Local environment and OS noise
 *.local
+.env
 .DS_Store
+Thumbs.db

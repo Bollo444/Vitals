@@ -20,11 +20,11 @@ optional AI assistant that runs on *your* endpoint. No Lenovo ID, no subscriptio
 > Windows and the firmware expose to normal apps; it does not use Lenovo assets, logos or code.
 
 <p align="center">
-  <img src="analysis/qa/light-home.png" alt="Vitals home dashboard" width="820">
+  <img src="docs/home.png" alt="Vitals home dashboard" width="820">
 </p>
 
 <p align="center">
-  <img src="analysis/qa/diag-thermal3.png" alt="Diagnostics page with live thermal zones and fan mode" width="820">
+  <img src="docs/thermal.png" alt="Diagnostics page with live thermal zones and fan mode" width="820">
   <br><sub>Diagnostics — 21 live ACPI thermal zones and the Lenovo smart-fan mode switch (admin needed to change)</sub>
 </p>
 
@@ -156,8 +156,9 @@ When you test one, please open a PR flipping the checkbox and adding a row to th
 
 ## 📬 Where to report / contact
 
-- **GitHub** — open an issue or a PR on this repo: `https://github.com/<YOUR-USERNAME>/vitals` *(replace with your
-  real repo URL — or remove this section if you host elsewhere)*.
+- **GitHub** — open an [issue](https://github.com/Bollo444/Vitals/issues) or a
+  [pull request](https://github.com/Bollo444/Vitals/pulls) on this repo:
+  `https://github.com/Bollo444/Vitals`.
 - **Plain email** — `ariel1530@gmail.com` — send your Lenovo model, model number (`MTM`, e.g. `83ED`), Windows
   build, and what worked or didn't. Screenshots welcome.
 - **Want to be listed?** Tell me the model you tested and I'll add you to the table above (name optional).
@@ -236,9 +237,11 @@ See [`desktop/README.md`](desktop/README.md) for the full architecture, module l
 ## Reverse-engineering notes
 
 The original Vantage UI is a web-based React app (micro-frontends served in WebView2 from
-`C:\ProgramData\Lenovo\Vantage\WebApps\consumer\Packages`). Extracted sources live in `analysis/reconstructed/`
-for feature reference only, to shape the page list. **No Lenovo assets, logos or code are reused** — clean-room
-reimplementation.
+`C:\ProgramData\Lenovo\Vantage\WebApps\consumer\Packages`). I inspected it locally to understand what features
+exist and how the firmware interfaces are called; **nothing extracted from Lenovo is committed to this repo**.
+Vitals is a clean-room reimplementation: no Lenovo assets, logos or code are reused. The feature list is shaped
+after what the original offers, but every line here is written from scratch and only reads documented Windows /
+firmware interfaces.
 
 ## Credits
 
@@ -246,4 +249,8 @@ Built by the author on a Lenovo Yoga Slim 7 14Q8X9 — and hopefully, soon, on y
 
 ## License
 
-MIT — free forever, no paywalls.
+[MIT](LICENSE) — free forever, no paywalls. Use it, fork it, ship it; just keep the copyright notice.
+
+---
+
+<p align="center"><sub>Made with care on a Lenovo Yoga Slim 7 — and built to be useful on any Windows laptop.</sub></p>

@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "Vitals - free, open laptop health for Windows (no paywalls)"
 authors = ["Vitals contributors"]
 edition = "2021"
+license = "MIT"
 
 [lib]
 name = "vitals_lib"
