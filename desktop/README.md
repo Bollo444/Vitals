@@ -1,6 +1,6 @@
 # Vitals — desktop app
 
-A free, open, **no-paywall** Lenovo Vantage companion for Windows. Built as an independent, clean-room alternative: every feature is unlocked, nothing requires an account, and no data leaves your PC.
+A free, open, **no-paywall** Lenovo Vantage companion for Windows. Built as an independent alternative: every feature is unlocked, nothing requires an account, and no data leaves your PC.
 
 > Vitals is not affiliated with or endorsed by Lenovo. "Lenovo Vantage" is a trademark of its owner. This app reads what Windows exposes about your hardware and settings, and links to the official Windows pages for anything vendor-specific.
 

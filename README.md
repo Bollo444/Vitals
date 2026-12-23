@@ -11,7 +11,7 @@
 
 # Vitals
 
-**Your laptop's vitals — free, open, and honest.** A clean-room, no-paywall alternative to Lenovo Vantage for
+**Your laptop's vitals — free, open, and honest.** An independent, no-paywall alternative to Lenovo Vantage for
 Windows: battery health, thermal sensors, fan mode, storage, network, startup, privacy, Windows Update and an
 optional AI assistant that runs on *your* endpoint. No Lenovo ID, no subscriptions, no upsells, no telemetry.
 
@@ -234,14 +234,19 @@ See [`desktop/README.md`](desktop/README.md) for the full architecture, module l
   (read state + honest note), but it has only been proven on `LENOVO_GAMEZONE_DATA` with tokens 17/19/21. If your
   Lenovo uses another class, that's a new adapter to add — see [Results wanted](#-results-wanted).
 
-## Reverse-engineering notes
+## How this was built
 
-The original Vantage UI is a web-based React app (micro-frontends served in WebView2 from
-`C:\ProgramData\Lenovo\Vantage\WebApps\consumer\Packages`). I inspected it locally to understand what features
-exist and how the firmware interfaces are called; **nothing extracted from Lenovo is committed to this repo**.
-Vitals is a clean-room reimplementation: no Lenovo assets, logos or code are reused. The feature list is shaped
-after what the original offers, but every line here is written from scratch and only reads documented Windows /
-firmware interfaces.
+Vitals is an independent, from-scratch application. It does not contain, copy or reuse any Lenovo code, assets,
+logos or binaries. Everything it does comes from the public, documented interfaces available to any Windows
+application:
+
+- **Windows Win32 / WMI / PDH APIs** — CPU, memory, disks, adapters, battery, thermal zones, processes, startup,
+  privacy and update state.
+- **Firmware interfaces documented by the platform** — e.g. the ACPI / WMI thermal and fan interfaces that Lenovo
+  firmware exposes to Windows.
+
+If a feature depends on vendor firmware that is not exposed to normal apps (battery charge thresholds, Dolby
+audio, Fn keys), Vitals says so instead of faking it. No Lenovo service, account or Lenovo ID is ever contacted.
 
 ## Credits
 

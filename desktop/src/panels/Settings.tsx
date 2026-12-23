@@ -173,7 +173,7 @@ export function Settings() {
         </div>
         <div style={{ marginTop: 12 }}>
           <Notice>
-            <Info size={14} /> Vitals is an independent, clean-room companion to Lenovo Vantage. It does not use Lenovo trademarks or logos, does not require a Lenovo ID, and never asks you to pay for a feature. Some controls (OEM charge limits, Dolby profiles, fan modes, firmware updates) live in vendor firmware/EC code that Windows does not expose; this app links you to the official Windows pages for those instead of faking them.
+            <Info size={14} /> Vitals is an independent companion to Lenovo Vantage. It does not use Lenovo trademarks or logos, does not require a Lenovo ID, and never asks you to pay for a feature. Some controls (OEM charge limits, Dolby profiles, fan modes, firmware updates) live in vendor firmware/EC code that Windows does not expose; this app links you to the official Windows pages for those instead of faking them.
           </Notice>
         </div>
         <div className="btn-row" style={{ marginTop: 12 }}>

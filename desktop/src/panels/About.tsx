@@ -41,7 +41,7 @@ export function About({ go }: { go: (p: PageId) => void }) {
         <div>
           <div className="crumb">About</div>
           <h1>Vitals</h1>
-          <p>A free, open, no-paywall companion for your Windows PC. Built as a clean-room alternative to Lenovo Vantage — every feature unlocked, nothing sent to the cloud.</p>
+          <p>A free, open, no-paywall companion for your Windows PC. Built as an independent alternative to Lenovo Vantage — every feature unlocked, nothing sent to the cloud.</p>
         </div>
       </div>
 
@@ -106,7 +106,7 @@ export function About({ go }: { go: (p: PageId) => void }) {
 
       <Notice>
         <ExternalLink size={14} /> Vitals is not affiliated with or endorsed by Lenovo. "Lenovo Vantage" is a
-        trademark of its owner; this app is an independent clean-room alternative. It reads the hardware and settings
+        trademark of its owner; this app is an independent alternative. It reads the hardware and settings
         Windows exposes, and links to official Windows pages for anything vendor-specific.
       </Notice>
     </div>
