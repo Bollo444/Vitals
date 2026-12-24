@@ -167,5 +167,5 @@ export const demoThermal: ThermalStatus = {
   fanControlAvailable: true,
   fanAccessDenied: false,
   elevated: false,
-  note: 'Changing the fan mode needs administrator rights — run Vitals as administrator.',
+  note: 'Changing the fan mode needs administrator rights - run Vitals as administrator.',
 };

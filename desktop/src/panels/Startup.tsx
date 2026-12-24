@@ -45,7 +45,7 @@ export function Startup() {
   const flip = async (entry: StartupEntry, enabled: boolean) => {
     setEntries((prev) => prev.map((e) => (e.name === entry.name ? { ...e, enabled } : e)));
     if (demo) {
-      toast('Preview only — changes are not saved in the browser preview', '');
+      toast('Preview only - changes are not saved in the browser preview', '');
       return;
     }
     try {
@@ -131,7 +131,7 @@ export function Startup() {
 
       <div style={{ marginTop: 16 }}>
         <Notice>
-          <Info size={14} /> Disabling an entry moves it to Windows' own StartupApproved state — fully reversible here or in Windows Settings → Apps → Startup. Vitals never deletes the app.
+          <Info size={14} /> Disabling an entry moves it to Windows' own StartupApproved state - fully reversible here or in Windows Settings → Apps → Startup. Vitals never deletes the app.
         </Notice>
       </div>
     </div>

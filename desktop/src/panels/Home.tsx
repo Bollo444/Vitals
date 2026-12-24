@@ -57,9 +57,9 @@ export function Home({ go }: { go: (p: PageId) => void }) {
       <div className="page-head">
         <div>
           <div className="crumb">Overview</div>
-          <h1>Good {greeting()} — {device.family || device.model}</h1>
+          <h1>Good {greeting()} - {device.family || device.model}</h1>
           <p>
-            Everything about your device at a glance. No account, no subscription, no paywalls — all features
+            Everything about your device at a glance. No account, no subscription, no paywalls - all features
             are unlocked and nothing leaves this PC.
           </p>
         </div>
@@ -84,9 +84,9 @@ export function Home({ go }: { go: (p: PageId) => void }) {
                 </button>
               </div>
               <div className="kv">
-                <KV k="Serial number" v={device.serial || '—'} copy={device.serial} />
-                <KV k="Product number" v={device.machineTypeModel || '—'} copy={device.machineTypeModel} />
-                <KV k="BIOS version" v={device.biosVersion || '—'} copy={device.biosVersion} />
+                <KV k="Serial number" v={device.serial || '-'} copy={device.serial} />
+                <KV k="Product number" v={device.machineTypeModel || '-'} copy={device.machineTypeModel} />
+                <KV k="BIOS version" v={device.biosVersion || '-'} copy={device.biosVersion} />
                 <KV k="Operating system" v={`${device.osName} ${device.osVersion} (${device.osBuild})`} />
               </div>
               <div className="row wrap" style={{ marginTop: 12, gap: 8 }}>
@@ -142,7 +142,7 @@ export function Home({ go }: { go: (p: PageId) => void }) {
               </div>
               <div className="row between" style={{ marginTop: 6, fontSize: 12.5 }}>
                 <span className="muted">Cycle count</span>
-                <strong>{battery.cycleCount ?? '—'}</strong>
+                <strong>{battery.cycleCount ?? '-'}</strong>
               </div>
               <div className="row between" style={{ marginTop: 6, fontSize: 12.5 }}>
                 <span className="muted">Full charge capacity</span>
@@ -304,7 +304,7 @@ export function Home({ go }: { go: (p: PageId) => void }) {
                 {updates?.pendingReboot ? 'Restart needed' : 'Up to date'}
               </div>
               <div className="muted" style={{ fontSize: 12 }}>
-                {updates ? `${updates.osName} ${updates.currentVersion} · build ${updates.build}` : '—'}
+                {updates ? `${updates.osName} ${updates.currentVersion} · build ${updates.build}` : '-'}
               </div>
             </div>
             <span className={`chip ${updates?.pendingReboot ? 'warn' : 'good'}`}>
@@ -403,7 +403,7 @@ export function Home({ go }: { go: (p: PageId) => void }) {
         <div style={{ marginTop: 16 }}>
           <Notice tone="warn">
             Your battery is at <strong>{battery.healthPercent.toFixed(1)}%</strong> of its design capacity after{' '}
-            {battery.cycleCount ?? '—'} cycles. Tip: keep it between 20–80% and avoid long full-charge periods to slow
+            {battery.cycleCount ?? '-'} cycles. Tip: keep it between 20–80% and avoid long full-charge periods to slow
             further wear.
           </Notice>
         </div>

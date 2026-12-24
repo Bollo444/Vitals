@@ -55,7 +55,7 @@ function buildContext(d: {
     lines.push(`Live CPU: ${(hardware.cpuPercent ?? 0).toFixed(0)}%`);
     lines.push(`Live memory: ${(memUsed / 1024 ** 3).toFixed(1)} GB used of ${(hardware.memoryTotalBytes / 1024 ** 3).toFixed(1)} GB`);
     // Skip cloud/virtual drives (e.g. Google Drive letters) and names that
-    // contain an email address — only physical fixed disks belong in the
+    // contain an email address - only physical fixed disks belong in the
     // context sent to the AI endpoint.
     const physical = hardware.disks.filter(
       (d) => !d.name.includes('@') && !d.name.toLowerCase().includes('google') && d.mount.toLowerCase().startsWith('c:'),
@@ -115,7 +115,7 @@ export function Ai() {
         const s = await api.getThermalStatus();
         if (!cancelled) setThermal(s);
       } catch {
-        /* ignore — context just omits the thermal line */
+        /* ignore - context just omits the thermal line */
       }
     };
     void load();
@@ -228,7 +228,7 @@ export function Ai() {
           <h1>AI Assistant</h1>
           <p>
             Ask questions about this PC. Your question and a short hardware summary are sent only to the endpoint you
-            configure, only when you press Send — nothing else leaves your machine.
+            configure, only when you press Send - nothing else leaves your machine.
           </p>
         </div>
         <div className="btn-row">
@@ -316,7 +316,7 @@ export function Ai() {
               />
               <div>
                 <div style={{ fontWeight: 600, fontSize: 13 }}>Enable AI assistant</div>
-                <div className="muted" style={{ fontSize: 12 }}>Off by default — nothing is sent until you turn this on and press Send.</div>
+                <div className="muted" style={{ fontSize: 12 }}>Off by default - nothing is sent until you turn this on and press Send.</div>
               </div>
             </div>
             <div className="btn-row">

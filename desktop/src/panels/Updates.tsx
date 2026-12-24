@@ -62,8 +62,8 @@ export function Updates() {
                 </span>
               </div>
               <div className="kv" style={{ marginTop: 14 }}>
-                <KV k="Version" v={updates.currentVersion || '—'} />
-                <KV k="Build" v={updates.build || '—'} />
+                <KV k="Version" v={updates.currentVersion || '-'} />
+                <KV k="Build" v={updates.build || '-'} />
                 <KV k="Restart pending" v={updates.pendingReboot ? 'Yes' : 'No'} />
                 <KV k="Recent hotfixes" v={String(updates.recent.length)} />
               </div>
@@ -85,9 +85,9 @@ export function Updates() {
           {updates?.lastInstalled ? (
             <div className="kv">
               <KV k="Hotfix" v={updates.lastInstalled.hotfixId} />
-              <KV k="Type" v={updates.lastInstalled.description || '—'} />
-              <KV k="Installed on" v={updates.lastInstalled.installedOn || '—'} />
-              <KV k="Installed by" v={updates.lastInstalled.installedBy || '—'} />
+              <KV k="Type" v={updates.lastInstalled.description || '-'} />
+              <KV k="Installed on" v={updates.lastInstalled.installedOn || '-'} />
+              <KV k="Installed by" v={updates.lastInstalled.installedBy || '-'} />
             </div>
           ) : (
             <div className="empty">No recent hotfixes reported.</div>
@@ -107,7 +107,7 @@ export function Updates() {
                 <div style={{ fontWeight: 600 }}>{u.hotfixId}</div>
                 <div className="muted" style={{ fontSize: 12 }}>{u.description || 'Update'}</div>
               </div>
-              <span className="chip">{u.installedOn || '—'}</span>
+              <span className="chip">{u.installedOn || '-'}</span>
             </div>
           ))}
           {(!updates?.recent || updates.recent.length === 0) && (

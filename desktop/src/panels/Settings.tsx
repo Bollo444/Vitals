@@ -48,7 +48,7 @@ export function Settings() {
         <div>
           <div className="crumb">Preferences</div>
           <h1>Settings</h1>
-          <p>Appearance, live refresh, privacy and startup behaviour. All changes are stored locally in your APPDATA folder — nothing syncs to a server.</p>
+          <p>Appearance, live refresh, privacy and startup behaviour. All changes are stored locally in your APPDATA folder - nothing syncs to a server.</p>
         </div>
       </div>
 
@@ -127,7 +127,7 @@ export function Settings() {
           <div className="set-row">
             <div className="grow">
               <div className="t">Where settings live</div>
-              <div className="d">%APPDATA%\Vitals\settings.json — plain JSON, yours to back up or delete.</div>
+              <div className="d">%APPDATA%\Vitals\settings.json - plain JSON, yours to back up or delete.</div>
             </div>
           </div>
         </Card>
@@ -142,7 +142,7 @@ export function Settings() {
           <div className="set-row">
             <div className="grow">
               <div className="t">Run as admin?</div>
-              <div className="d">Never required. Everything here works without elevation — nothing is changed system-wide.</div>
+              <div className="d">Never required. Everything here works without elevation - nothing is changed system-wide.</div>
             </div>
             <span className="chip good">No elevation</span>
           </div>
@@ -164,7 +164,7 @@ export function Settings() {
           </div>
           <div>
             <div className="faint" style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase' }}>License</div>
-            <div style={{ fontWeight: 700 }}>MIT — free forever</div>
+            <div style={{ fontWeight: 700 }}>MIT - free forever</div>
           </div>
           <div>
             <div className="faint" style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase' }}>Price</div>

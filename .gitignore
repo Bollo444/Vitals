@@ -5,9 +5,9 @@ dist/
 desktop/src-tauri/target/
 desktop/src-tauri/gen/
 
-# Local scratch / reverse-engineering material — never published.
-# (Everything under analysis/ is local research: extracts of the original app,
-#  screenshots of it, and temp probes.)
+# Local scratch and research notes - never published.
+# (Everything under analysis/ is local research: screenshots and probes,
+#  not part of the published repo.)
 analysis/
 
 # Local environment and OS noise

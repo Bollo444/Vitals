@@ -91,10 +91,10 @@ export function Battery() {
           <div className="kv" style={{ marginTop: 16 }}>
             <KV k="Remaining" v={fmtMins(battery.estimatedRemainingMinutes)} />
             <KV k="Charge limit" v={battery.chargeLimit ? `${battery.chargeLimit}%` : 'Firmware controlled'} />
-            <KV k="Cycle count" v={battery.cycleCount !== null ? String(battery.cycleCount) : '—'} />
-            <KV k="Design capacity" v={battery.designCapacityMwh ? fmtBytes(design) : '—'} />
-            <KV k="Full charge capacity" v={battery.fullChargeCapacityMwh ? fmtBytes(full) : '—'} />
-            <KV k="Worn capacity" v={battery.designCapacityMwh ? `${fmtBytes(worn)} (${wearPct.toFixed(1)}%)` : '—'} />
+            <KV k="Cycle count" v={battery.cycleCount !== null ? String(battery.cycleCount) : '-'} />
+            <KV k="Design capacity" v={battery.designCapacityMwh ? fmtBytes(design) : '-'} />
+            <KV k="Full charge capacity" v={battery.fullChargeCapacityMwh ? fmtBytes(full) : '-'} />
+            <KV k="Worn capacity" v={battery.designCapacityMwh ? `${fmtBytes(worn)} (${wearPct.toFixed(1)}%)` : '-'} />
           </div>
         </Card>
 
@@ -112,7 +112,7 @@ export function Battery() {
               <div className="grow">
                 <div className="muted" style={{ fontSize: 13 }}>
                   {health === null
-                    ? 'Battery capacity details are not available right now — Windows sometimes needs a refresh or the battery report is unavailable.'
+                    ? 'Battery capacity details are not available right now - Windows sometimes needs a refresh or the battery report is unavailable.'
                     : health >= 85
                       ? 'Your battery is in good condition.'
                       : health >= 70
@@ -122,7 +122,7 @@ export function Battery() {
                 <div className="stack sm" style={{ marginTop: 10 }}>
                   <div className="row between">
                     <span className="muted" style={{ fontSize: 12 }}>Cycles</span>
-                    <strong>{battery.cycleCount ?? '—'}</strong>
+                    <strong>{battery.cycleCount ?? '-'}</strong>
                   </div>
                   <Bar value={health ?? 0} tone={health === null ? '' : health >= 85 ? 'good' : health >= 70 ? 'warn' : 'bad'} />
                 </div>
@@ -155,14 +155,14 @@ export function Battery() {
           <div className="kv">
             <KV k="AC status" v={battery.acOnline ? 'Connected' : 'Not connected'} />
             <KV k="Power state" v={battery.charging ? 'Charging' : battery.fullCharged ? 'Fully charged' : 'On battery'} />
-            <KV k="Device" v={device?.family || '—'} />
+            <KV k="Device" v={device?.family || '-'} />
           </div>
         </Card>
 
         <Card title="Why no charge limit switch?" icon={<Shield size={15} />}>
           <Notice>
             Charge thresholds are controlled by OEM firmware/EC code, which is not exposed through a standard Windows
-            API. Vitals does not fake it — it shows what Windows actually reports and links you to the official
+            API. Vitals does not fake it - it shows what Windows actually reports and links you to the official
             Windows power settings instead.
           </Notice>
         </Card>

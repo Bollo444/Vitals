@@ -22,7 +22,7 @@ const MODES = [
 type Mode = (typeof MODES)[number]['value'];
 
 const modeCopy: Record<string, { title: string; sub: string }> = {
-  quiet: { title: 'Quiet', sub: 'Lower fan speeds, cooler and quieter — less performance headroom.' },
+  quiet: { title: 'Quiet', sub: 'Lower fan speeds, cooler and quieter - less performance headroom.' },
   balanced: { title: 'Balanced', sub: 'The firmware keeps fan noise and performance in the middle.' },
   performance: { title: 'Performance', sub: 'The fan runs earlier and harder so the chip can hold higher clocks.' },
   custom: { title: 'Custom', sub: 'A thermal mode set by Lenovo software.' },
@@ -175,7 +175,7 @@ export function Thermal() {
                 <span className={`chip ${mode === 'performance' ? 'accent' : mode === 'quiet' ? 'info' : 'good'}`}>
                   {mode ? modeCopy[mode]?.title ?? mode : 'Unknown'} ok
                 </span>
-                <span className="chip">raw {status.fanModeRaw ?? '—'}</span>
+                <span className="chip">raw {status.fanModeRaw ?? '-'}</span>
               </div>
               {changing && (
                 <div className="row" style={{ gap: 8, marginTop: 8, fontSize: 12 }}>
@@ -215,7 +215,7 @@ export function Thermal() {
           )}
 
           <div className="muted" style={{ fontSize: 12, marginTop: 12, lineHeight: 1.5 }}>
-            Changing the mode talks to the firmware's own thermal controller — the same one Lenovo Vantage uses — so
+            Changing the mode talks to the firmware's own thermal controller - the same one Lenovo Vantage uses - so
             it needs administrator rights. It does not write to the BIOS or flash any firmware, and the change is
             safe: the EC still enforces the chip's temperature limits.
           </div>

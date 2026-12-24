@@ -79,19 +79,19 @@ export function Diagnostics() {
         <SummaryTile
           icon={<CheckCircle2 size={18} />}
           label="Checks passed"
-          value={report ? String(report.passed) : '—'}
+          value={report ? String(report.passed) : '-'}
           tone="good"
         />
         <SummaryTile
           icon={<TriangleAlert size={18} />}
           label="Warnings"
-          value={report ? String(report.warnings) : '—'}
+          value={report ? String(report.warnings) : '-'}
           tone={report && report.warnings > 0 ? 'warn' : ''}
         />
         <SummaryTile
           icon={<XCircle size={18} />}
           label="Failures"
-          value={report ? String(report.failed) : '—'}
+          value={report ? String(report.failed) : '-'}
           tone={report && report.failed > 0 ? 'bad' : ''}
         />
         <SummaryTile
@@ -134,13 +134,13 @@ export function Diagnostics() {
         <div className="stack">
           <Card title="Snapshot" icon={<Info size={15} />}>
             <div className="kv">
-              <KV k="Device" v={device?.family || '—'} />
-              <KV k="Processor" v={device?.processor.split('@')[0].trim() || '—'} />
+              <KV k="Device" v={device?.family || '-'} />
+              <KV k="Processor" v={device?.processor.split('@')[0].trim() || '-'} />
               <KV k="Clock" v={fmtClock(hardware?.cpuClockMhz)} />
-              <KV k="Cores" v={String(device?.logicalProcessors ?? '—')} />
-              <KV k="Memory" v={hardware ? `${fmtBytes(hardware.memoryTotalBytes - hardware.memoryAvailableBytes)} / ${fmtBytes(hardware.memoryTotalBytes)}` : '—'} />
+              <KV k="Cores" v={String(device?.logicalProcessors ?? '-')} />
+              <KV k="Memory" v={hardware ? `${fmtBytes(hardware.memoryTotalBytes - hardware.memoryAvailableBytes)} / ${fmtBytes(hardware.memoryTotalBytes)}` : '-'} />
               <KV k="Uptime" v={fmtUptime(hardware?.uptimeSeconds)} />
-              <KV k="Battery health" v={battery?.healthPercent !== null && battery?.healthPercent !== undefined ? `${battery.healthPercent.toFixed(1)}%` : '—'} />
+              <KV k="Battery health" v={battery?.healthPercent !== null && battery?.healthPercent !== undefined ? `${battery.healthPercent.toFixed(1)}%` : '-'} />
             </div>
           </Card>
           <Card title="What this scan covers" icon={<ShieldCheck size={15} />}>

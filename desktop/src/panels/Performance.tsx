@@ -82,7 +82,7 @@ export function Performance() {
         if (i === phases.length - 1) {
           setRunning(false);
           setFixed(true);
-          toast('Optimize check complete — see the report below', 'good');
+          toast('Optimize check complete - see the report below', 'good');
         }
       }, 500 * (i + 1));
       timers.current.push(t);
@@ -205,7 +205,7 @@ export function Performance() {
                 <div className="value">{(hardware?.cpuPercent ?? 0).toFixed(0)}<small>%</small></div>
               </div>
               <div className="faint" style={{ fontSize: 11, marginTop: 6 }}>
-                {hardware ? `${hardware.cpuCores} cores · ${fmtClock(hardware.cpuClockMhz)}` : '—'}
+                {hardware ? `${hardware.cpuCores} cores · ${fmtClock(hardware.cpuClockMhz)}` : '-'}
               </div>
             </div>
           </div>

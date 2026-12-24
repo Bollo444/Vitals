@@ -1,6 +1,6 @@
 //! Memory cleaner: asks Windows to trim working sets of user processes.
 //! This is the standard, safe behaviour of Windows memory-cleaning tools
-//! (EmptyWorkingSet); it never kills processes and is fully reversible —
+//! (EmptyWorkingSet); it never kills processes and is fully reversible -
 //! Windows refills memory on demand.
 
 use crate::{AppError, AppResult};

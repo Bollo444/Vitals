@@ -4,7 +4,7 @@ import { Check, Copy } from 'lucide-react';
 /* ---------- formatting ---------- */
 
 export function fmtBytes(n: number | null | undefined, digits = 1): string {
-  if (n === null || n === undefined || Number.isNaN(n)) return '—';
+  if (n === null || n === undefined || Number.isNaN(n)) return '-';
   if (n < 1024) return `${n} B`;
   const units = ['KB', 'MB', 'GB', 'TB'];
   let v = n / 1024;
@@ -17,7 +17,7 @@ export function fmtBytes(n: number | null | undefined, digits = 1): string {
 }
 
 export function fmtMins(m: number | null | undefined): string {
-  if (m === null || m === undefined) return '—';
+  if (m === null || m === undefined) return '-';
   const h = Math.floor(m / 60);
   const mm = Math.round(m % 60);
   if (h <= 0) return `${mm} min`;
@@ -25,7 +25,7 @@ export function fmtMins(m: number | null | undefined): string {
 }
 
 export function fmtUptime(s: number | null | undefined): string {
-  if (!s) return '—';
+  if (!s) return '-';
   const d = Math.floor(s / 86400);
   const h = Math.floor((s % 86400) / 3600);
   const m = Math.floor((s % 3600) / 60);
@@ -343,7 +343,7 @@ export function toneForStatus(s: string): 'good' | 'warn' | 'bad' | '' {
 }
 
 export function fmtClock(mhz: number | null | undefined): string {
-  if (!mhz) return '—';
+  if (!mhz) return '-';
   if (mhz >= 1000) return `${(mhz / 1000).toFixed(2)} GHz`;
   return `${mhz} MHz`;
 }

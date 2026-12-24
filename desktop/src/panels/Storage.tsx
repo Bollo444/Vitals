@@ -79,7 +79,7 @@ export function Storage() {
             <KV k="Drives" v={String(disks.length)} />
             <KV k="Total capacity" v={fmtBytes(disks.reduce((a, b) => a + b.totalBytes, 0))} />
             <KV k="Total free" v={fmtBytes(disks.reduce((a, b) => a + b.freeBytes, 0))} />
-            <KV k="Lowest free" v={disks.length ? `${Math.min(...disks.map((d) => (d.totalBytes ? (d.freeBytes / d.totalBytes) * 100 : 0))).toFixed(0)}%` : '—'} />
+            <KV k="Lowest free" v={disks.length ? `${Math.min(...disks.map((d) => (d.totalBytes ? (d.freeBytes / d.totalBytes) * 100 : 0))).toFixed(0)}%` : '-'} />
           </div>
         </Card>
       </div>

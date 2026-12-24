@@ -378,7 +378,7 @@ pub fn test_connection(cfg: &AiConfig) -> AppResult<String> {
     };
     let res = chat(cfg, &req)?;
     Ok(format!(
-        "Connected — {} replied in {} tokens.",
+        "Connected - {} replied in {} tokens.",
         res.model,
         res.usage.map(|u| u.to_string()).unwrap_or_else(|| "?".into())
     ))

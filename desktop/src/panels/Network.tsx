@@ -59,11 +59,11 @@ export function Network() {
                 </span>
               </div>
               <div className="kv" style={{ marginTop: 14 }}>
-                <KV k="IPv4 address" v={network?.profile || '—'} />
-                <KV k="Adapter" v={network?.interface || '—'} />
-                <KV k="Link speed" v={active?.linkSpeedMbps ? `${active.linkSpeedMbps} Mbps` : '—'} />
-                <KV k="Security" v={network?.security || '—'} />
-                <KV k="MAC address" v={active?.mac || '—'} copy={active?.mac || ''} />
+                <KV k="IPv4 address" v={network?.profile || '-'} />
+                <KV k="Adapter" v={network?.interface || '-'} />
+                <KV k="Link speed" v={active?.linkSpeedMbps ? `${active.linkSpeedMbps} Mbps` : '-'} />
+                <KV k="Security" v={network?.security || '-'} />
+                <KV k="MAC address" v={active?.mac || '-'} copy={active?.mac || ''} />
               </div>
             </div>
             {network?.connected && network.signalPercent !== null && network.signalPercent !== undefined && (
@@ -104,7 +104,7 @@ export function Network() {
             </div>
           </div>
           <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>
-            Vitals does not scan Wi-Fi networks or reset adapters automatically — that is a job for Windows
+            Vitals does not scan Wi-Fi networks or reset adapters automatically - that is a job for Windows
             Settings, which you can open any time.
           </div>
         </Card>

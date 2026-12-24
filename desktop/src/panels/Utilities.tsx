@@ -81,7 +81,7 @@ export function Utilities() {
       </div>
 
       <div className="grid g-hero" style={{ marginBottom: 16 }}>
-        <Card  title="Memory cleaner" icon={<MemoryStick size={15} />} sub="Frees unused working-set pages — safe, standard Windows behaviour">
+        <Card  title="Memory cleaner" icon={<MemoryStick size={15} />} sub="Frees unused working-set pages - safe, standard Windows behaviour">
           <div className="row" style={{ gap: 16 }}>
             <Ring value={memUsedPct} size={92} stroke={8} color={memUsedPct > 90 ? 'var(--bad)' : 'var(--info)'} label="Used" />
             <div className="grow">
@@ -110,7 +110,7 @@ export function Utilities() {
             </div>
           )}
           <Notice>
-            <Info size={14} /> Windows pauses apps that use the most memory and reloads them on demand. Vitals trims working sets with the documented Windows API — no process is killed and nothing is lost.
+            <Info size={14} /> Windows pauses apps that use the most memory and reloads them on demand. Vitals trims working sets with the documented Windows API - no process is killed and nothing is lost.
           </Notice>
         </Card>
 
@@ -140,7 +140,7 @@ export function Utilities() {
         </Card>
       </div>
 
-      <Card title="On-screen & quick settings" icon={<Wrench size={15} />} sub="Open the Windows page that owns each control — one click, no hunting" style={{ marginBottom: 16 }}>
+      <Card title="On-screen & quick settings" icon={<Wrench size={15} />} sub="Open the Windows page that owns each control - one click, no hunting" style={{ marginBottom: 16 }}>
         <div className="grid g4">
           {QUICK_SETTINGS.map((q) => (
             <button

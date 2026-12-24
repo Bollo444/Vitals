@@ -22,7 +22,7 @@ export function About({ go }: { go: (p: PageId) => void }) {
   const { device, hardware } = useData();
 
   const features: { icon: React.ReactNode; title: string; desc: string; page: PageId }[] = [
-    { icon: <Sparkles size={16} />, title: 'AI Assistant', desc: 'Ask about this PC — bring your own endpoint and key', page: 'ai' },
+    { icon: <Sparkles size={16} />, title: 'AI Assistant', desc: 'Ask about this PC - bring your own endpoint and key', page: 'ai' },
     { icon: <Laptop size={16} />, title: 'Device details', desc: 'Model, serial, BIOS, OS, copy-all summary', page: 'device' },
     { icon: <BatteryCharging size={16} />, title: 'Battery', desc: 'Live charge, health, cycles, capacity, tips', page: 'battery' },
     { icon: <Cpu size={16} />, title: 'Performance', desc: 'CPU/memory graphs, running apps, boost score', page: 'performance' },
@@ -41,7 +41,7 @@ export function About({ go }: { go: (p: PageId) => void }) {
         <div>
           <div className="crumb">About</div>
           <h1>Vitals</h1>
-          <p>A free, open, no-paywall companion for your Windows PC. Built as an independent alternative to Lenovo Vantage — every feature unlocked, nothing sent to the cloud.</p>
+          <p>A free, open, no-paywall companion for your Windows PC. Built as an independent alternative to Lenovo Vantage - every feature unlocked, nothing sent to the cloud.</p>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ export function About({ go }: { go: (p: PageId) => void }) {
         </Card>
       </div>
 
-      <Card title="Everything included — free" icon={<Sparkles size={15} />} sub="Click a feature to jump straight to it" style={{ marginBottom: 16 }}>
+      <Card title="Everything included - free" icon={<Sparkles size={15} />} sub="Click a feature to jump straight to it" style={{ marginBottom: 16 }}>
         <div className="grid g3">
           {features.map((f) => (
             <button

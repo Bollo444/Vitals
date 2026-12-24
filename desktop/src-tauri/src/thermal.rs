@@ -2,10 +2,10 @@
 //!
 //! Two independent layers:
 //!
-//! * **Read-only sensors** — Windows exposes ACPI thermal zones through the
+//! * **Read-only sensors** - Windows exposes ACPI thermal zones through the
 //!   `\Thermal Zone Information(*)\Temperature` performance counter. This needs
 //!   no elevated rights and works on any machine.
-//! * **Smart fan mode** — on Lenovo machines the firmware exposes the
+//! * **Smart fan mode** - on Lenovo machines the firmware exposes the
 //!   `LENOVO_GAMEZONE_DATA` WMI class (ACPI `PNP0C14`) with `GetSmartFanMode` /
 //!   `SetSmartFanMode`. This is the same surface Lenovo Vantage / Legion Space
 //!   drive for the Quiet / Balanced / Performance thermal-mode switch.
@@ -95,14 +95,14 @@ pub fn collect() -> AppResult<ThermalStatus> {
                 .to_string(),
         ),
         (true, true, _, _) => Some(
-            "Lenovo fan control is present but Windows only allows it for an elevated app — run Vitals as administrator to see and change the fan mode."
+            "Lenovo fan control is present but Windows only allows it for an elevated app - run Vitals as administrator to see and change the fan mode."
                 .to_string(),
         ),
         (true, false, None, _) => Some(
             "Lenovo thermal-mode class found but the current mode could not be read.".to_string(),
         ),
         (true, false, Some(_), false) => Some(
-            "Changing the fan mode needs administrator rights — run Vitals as administrator.".to_string(),
+            "Changing the fan mode needs administrator rights - run Vitals as administrator.".to_string(),
         ),
         _ => None,
     };
@@ -302,7 +302,7 @@ mod fan {
         /// The class exists and we got the current mode token (may be None if
         /// the getter failed after the class was found).
         Available(Option<u32>),
-        /// The class exists but Windows denied access — typically because the
+        /// The class exists but Windows denied access - typically because the
         /// process is not elevated (the WMI provider checks caller rights).
         AccessDenied,
         /// The class isn't present on this machine.

@@ -76,12 +76,12 @@ export function Device() {
                 <span className="chip accent">Read-only inventory</span>
               </div>
               <div className="kv">
-                <KV k="Serial number" v={settings.showSerial ? device.serial || '—' : 'Hidden'} copy={device.serial} />
-                <KV k="Product number" v={device.machineTypeModel || '—'} copy={device.machineTypeModel} />
-                <KV k="BIOS version" v={device.biosVersion || '—'} copy={device.biosVersion} />
-                <KV k="BIOS date" v={device.biosDate || '—'} />
-                <KV k="Device ID" v={device.deviceId || '—'} copy={device.deviceId} />
-                <KV k="Machine type model" v={device.machineTypeModel || '—'} />
+                <KV k="Serial number" v={settings.showSerial ? device.serial || '-' : 'Hidden'} copy={device.serial} />
+                <KV k="Product number" v={device.machineTypeModel || '-'} copy={device.machineTypeModel} />
+                <KV k="BIOS version" v={device.biosVersion || '-'} copy={device.biosVersion} />
+                <KV k="BIOS date" v={device.biosDate || '-'} />
+                <KV k="Device ID" v={device.deviceId || '-'} copy={device.deviceId} />
+                <KV k="Machine type model" v={device.machineTypeModel || '-'} />
               </div>
             </div>
           </div>
@@ -128,9 +128,9 @@ export function Device() {
 
         <Card title="Storage" icon={<HardDrive size={15} />}>
           <div className="kv">
-            <KV k="Drive" v={hardware.disks[0]?.name ?? '—'} />
-            <KV k="Mount" v={hardware.disks[0]?.mount ?? '—'} />
-            <KV k="File system" v={hardware.disks[0]?.fileSystem || '—'} />
+            <KV k="Drive" v={hardware.disks[0]?.name ?? '-'} />
+            <KV k="Mount" v={hardware.disks[0]?.mount ?? '-'} />
+            <KV k="File system" v={hardware.disks[0]?.fileSystem || '-'} />
             <KV k="Capacity" v={fmtBytes(hardware.disks[0]?.totalBytes ?? 0)} />
             <KV k="Free" v={fmtBytes(hardware.disks[0]?.freeBytes ?? 0)} />
           </div>
@@ -144,7 +144,7 @@ export function Device() {
               {hardware.gpu.map((g) => (
                 <React.Fragment key={g.name}>
                   <KV k="Adapter" v={g.name} />
-                  <KV k="Driver" v={g.driverVersion || '—'} />
+                  <KV k="Driver" v={g.driverVersion || '-'} />
                   <KV k="Vendor" v={g.vendor || g.name.split(' ')[0]} />
                 </React.Fragment>
               ))}

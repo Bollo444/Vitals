@@ -115,7 +115,7 @@ function Shell() {
           <span>Vitals</span>
         </div>
         <span className="tb-title" data-tauri-drag-region>
-          {demo ? 'Preview mode — free forever' : 'All features unlocked · free forever'}
+          {demo ? 'Preview mode - free forever' : 'All features unlocked · free forever'}
         </span>
         <div className="spacer" data-tauri-drag-region />
         <button title="Refresh" onClick={() => void doRefresh()} aria-label="Refresh">
